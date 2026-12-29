@@ -24,18 +24,32 @@ npx skills add bc-designlab/project-checkpoint -g -a claude-code -a codex
 
 **2. When you stop for the day,** open your project folder in your agent and run:
 
+In Codex:
+
 ```text
-Codex:        $project-checkpoint I'm done for today
-Claude Code:  /project-checkpoint I'm done for today
+$project-checkpoint I'm done for today
+```
+
+In Claude Code:
+
+```text
+/project-checkpoint I'm done for today
 ```
 
 The first run asks to install one Python package, `openpyxl`.
 
 **3. The next day,** open a new chat in the same folder and run:
 
+In Codex:
+
 ```text
-Codex:        $project-checkpoint pick up
-Claude Code:  /project-checkpoint pick up
+$project-checkpoint pick up
+```
+
+In Claude Code:
+
+```text
+/project-checkpoint pick up
 ```
 
 ## Which agents it works with
