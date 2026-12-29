@@ -15,7 +15,7 @@ You don't need an account. The tracker is a normal `.xlsx` file that you can ope
 | Agent | How to run it | Status |
 |---|---|---|
 | Claude Code | `/project-checkpoint` | Both modes tested with Claude agents. The command shows up in Claude Code 2.1, but a full run from it is not tested yet |
-| Codex CLI and IDE extension | `$project-checkpoint`, or pick it from `/skills` | Install, setup and saving checkpoints tested on macOS with an earlier version. Calling it with `$` in a new chat is not tested yet |
+| Codex CLI and IDE extension | `$project-checkpoint`, or pick it from `/skills` | Tested on macOS: install, saving a checkpoint, and picking up in a new chat |
 | Muse Code | `/project-checkpoint` | Not tested yet. Based on [Meta's docs](https://dev.meta.ai/docs/muse-code/extending) |
 | GitHub Copilot in VS Code and Copilot CLI | `/project-checkpoint` | Not tested yet. Based on the [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) and [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) docs |
 | Google Antigravity | `/project-checkpoint` | Not tested yet. Based on [Google's docs](https://antigravity.google/docs/skills) |
