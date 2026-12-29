@@ -1,32 +1,72 @@
 # project-checkpoint
 
+A local project memory for AI coding agents. Checkpoint your work, then pick up where you left off.
+
+![The tracker's Overview and Actions tabs, using a fictional seed library project](examples/tracker.png)
+
 AI agents forget yesterday's conversation, and they can't see what you did in another agent. This skill gives your project one shared memory: an Excel file in the project folder.
 
 - **When you stop for the day,** run it. The agent recaps what got done, updates the file and suggests what to do next.
 - **When you come back,** say "pick up" in a new chat. The agent reads the file and tells you where you stopped and what to start with.
-- **When you switch agents,** open the same folder. Claude Code, Codex and the others below use the same file, and each entry shows which agent wrote it.
+- **When you switch agents,** open the same folder. They are meant to share the same file, and each entry shows which agent wrote it. A handover between two different agents on a real project is not tested yet.
 
-You don't need an account. The tracker is a normal `.xlsx` file that you can open and edit in Excel, Numbers, LibreOffice or Google Sheets.
+You don't need an account. The tracker is a normal `.xlsx` file on your computer that you can open and edit in Excel, Numbers or LibreOffice. Google Sheets opens an uploaded copy, so changes you make there don't reach the file your agent reads.
 
-![The tracker's Overview and Actions tabs, using a fictional seed library project](examples/tracker.png)
+## Quick start
+
+You need Python 3.9 or later and Node.js. No Node.js, or another agent? See [Install](#install).
+
+**1. Install it** for Claude Code and Codex:
+
+```bash
+npx skills add bc-designlab/project-checkpoint -g -a claude-code -a codex
+```
+
+**2. When you stop for the day,** open your project folder in your agent and run:
+
+```text
+Codex:        $project-checkpoint I'm done for today
+Claude Code:  /project-checkpoint I'm done for today
+```
+
+The first run asks to install one Python package, `openpyxl`.
+
+**3. The next day,** open a new chat in the same folder and run:
+
+```text
+Codex:        $project-checkpoint pick up
+Claude Code:  /project-checkpoint pick up
+```
 
 ## Which agents it works with
 
-| Agent | How to run it | Status |
+**Tested**
+
+| Agent | How to run it | What was tested |
 |---|---|---|
-| Claude Code | `/project-checkpoint` | Both modes tested with Claude agents. The command shows up in Claude Code 2.1, but a full run from it is not tested yet |
-| Codex CLI and IDE extension | `$project-checkpoint`, or pick it from `/skills` | Tested on macOS: install, saving a checkpoint, and picking up in a new chat |
-| Muse Code | `/project-checkpoint` | Not tested yet. Based on [Meta's docs](https://dev.meta.ai/docs/muse-code/extending) |
-| GitHub Copilot in VS Code and Copilot CLI | `/project-checkpoint` | Not tested yet. Based on the [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) and [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) docs |
-| Google Antigravity | `/project-checkpoint` | Not tested yet. Based on [Google's docs](https://antigravity.google/docs/skills) |
-| Gemini CLI | Ask: "Use the project-checkpoint skill" | Not tested yet. Based on the [Gemini CLI docs](https://geminicli.com/docs/cli/using-agent-skills/) |
-| Muse app, and chat apps on the web or phone | Use [read-only-prompt.md](read-only-prompt.md) | The skill can't be installed there. With this prompt the app can read your tracker and write a summary for another agent to save. Not tested yet |
+| Codex | `$project-checkpoint`, or pick it from `/skills` | On macOS: install, saving a checkpoint, and picking up in a new chat |
+| Claude Code | `/project-checkpoint` | On Linux: install, and the command shows up in Claude Code 2.1. Claude agents followed the skill's instructions for saving and picking up, but a full run from the command itself is not tested yet |
+
+**Not tested, based only on each product's docs**
+
+| Agent | How to run it | Docs |
+|---|---|---|
+| Muse Code | `/project-checkpoint` | [Meta](https://dev.meta.ai/docs/muse-code/extending) |
+| GitHub Copilot in VS Code and Copilot CLI | `/project-checkpoint` | [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| Google Antigravity | `/project-checkpoint` | [Google](https://antigravity.google/docs/skills) |
+| Gemini CLI | Ask: "Use the project-checkpoint skill" | [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) |
+
+Windows is not tested either.
+
+**Apps that can't install it**
+
+In the Muse app, and in chat apps on the web or phone, use [read-only-prompt.md](read-only-prompt.md). The app can then read your tracker and write a summary for another agent to save. Not tested in those apps yet.
 
 It is not called `/checkpoint` because Claude Code already uses that name for its built-in `/rewind` command.
 
 ## Install
 
-You need Python 3.9 or later. Download the files first:
+For Claude Code and Codex, the command in [Quick start](#quick-start) is enough. For other agents, or without Node.js, download the files first:
 
 ```bash
 git clone https://github.com/bc-designlab/project-checkpoint.git
@@ -54,12 +94,6 @@ Some agents have their own install command:
 ```bash
 muse skills install ./skills/project-checkpoint --scope user
 gemini skills install https://github.com/bc-designlab/project-checkpoint --path skills/project-checkpoint
-```
-
-With Node.js, this installs it for Claude Code and Codex without the download:
-
-```bash
-npx skills add bc-designlab/project-checkpoint -g -a claude-code -a codex
 ```
 
 Open a new chat in your project folder and run the skill. The first run asks to install one Python package, `openpyxl`, in `~/.project-checkpoint`. After that the script works offline.
